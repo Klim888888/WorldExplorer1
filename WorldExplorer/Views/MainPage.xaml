@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:WorldExplorer"
+             x:Class="WorldExplorer.MainPage"
+             x:DataType="local:CountryViewModel"
+             Title="World Explorer">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Settings" Order="Secondary" Clicked="OpenSettings"/>
+        <ToolbarItem Text="Quiz" Order="Secondary" Clicked="OpenQuiz"/>
+        <ToolbarItem Text="Compare" Order="Secondary" Clicked="OpenCompare"/>
+        <ToolbarItem Text="Favourites" Order="Secondary" Clicked="OpenFavourites"/>
+    </ContentPage.ToolbarItems>
+
+    <Grid Padding="16,10" MaximumWidthRequest="850" RowDefinitions="Auto,Auto,Auto,Auto,*" RowSpacing="8">
+
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <Entry Placeholder="Search countries" Text="{Binding SearchText}"/>
+            <Button Grid.Column="1" Text="Reset" BackgroundColor="#126B65" TextColor="White" Clicked="ResetFilters"/>
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="8">
+            <Picker Grid.Column="0"
+                    Title="Region"
+                    ItemsSource="{Binding Regions}"
+                    SelectedItem="{Binding SelectedRegion}"/>
+            <Picker Grid.Column="1"
+                    Title="Sort by"
+                    ItemsSource="{Binding SortOptions}"
+                    SelectedItem="{Binding SelectedSort}"/>
+        </Grid>
+
+        <ActivityIndicator Grid.Row="2"
+                           IsRunning="{Binding IsLoading}"
+                           IsVisible="{Binding IsLoading}"/>
+
+        <VerticalStackLayout Grid.Row="3" Spacing="4">
+            <Button Text="Try again" IsVisible="{Binding CanRetry}" Clicked="RetryLoad"/>
+            <Label IsVisible="{Binding HasError}" Text="{Binding ErrorMessage}" TextColor="{AppThemeBinding Light=#A32323, Dark=#FFB2A9}"/>
+            <Label Text="{Binding ResultsText}" FontSize="13"/>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="4" ItemsSource="{Binding Countries}" SelectionMode="Single" SelectionChanged="CountrySelected">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:Country">
+                    <Border Padding="14,12" Margin="0,3" StrokeThickness="1"
+                            Stroke="{AppThemeBinding Light=#D5E4E2, Dark=#345051}"
+                            BackgroundColor="{AppThemeBinding Light=#F4F9F8, Dark=#17292C}"
+                            StrokeShape="RoundRectangle 14">
+                        <Grid ColumnDefinitions="56,*,Auto" ColumnSpacing="12">
+                        <Image Source="{Binding FlagUrl}"
+                               WidthRequest="50"
+                               HeightRequest="35"
+                               Aspect="AspectFit"/>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="{Binding DisplayName}" FontSize="17" FontAttributes="Bold"/>
+                            <Label Text="{Binding CapitalText}" FontSize="Small"/>
+                        </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="›" FontSize="26" VerticalOptions="Center"
+                                   TextColor="{AppThemeBinding Light=#11655F, Dark=#79D9CC}"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
