@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:WorldExplorer"
+             x:Class="WorldExplorer.ComparePage"
+             Title="Compare countries">
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="14" MaximumWidthRequest="740">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Picker x:Name="LeftPicker" Title="First country" SelectedIndexChanged="UpdateComparison"/>
+                <Picker x:Name="RightPicker" Title="Second country" Grid.Column="1" SelectedIndexChanged="UpdateComparison"/>
+            </Grid>
+            <Label x:Name="Message" Text="Choose two countries"/>
+            <Grid x:Name="Comparison" IsVisible="False" ColumnDefinitions="*,*" ColumnSpacing="12"
+                  RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="5">
+                <Label Grid.Row="0" Grid.ColumnSpan="2" Text="Capital" FontAttributes="Bold" Margin="0,10,0,0"/>
+                <Label Grid.Row="1" x:Name="LeftCapitalText"/>
+                <Label Grid.Row="1" Grid.Column="1" x:Name="RightCapitalText"/>
+                <Label Grid.Row="2" Grid.ColumnSpan="2" Text="Population" FontAttributes="Bold" Margin="0,10,0,0"/>
+                <Label Grid.Row="3" x:Name="LeftPopulationText"/>
+                <Label Grid.Row="3" Grid.Column="1" x:Name="RightPopulationText"/>
+                <Label Grid.Row="4" Grid.ColumnSpan="2" Text="Area" FontAttributes="Bold" Margin="0,10,0,0"/>
+                <Label Grid.Row="5" x:Name="LeftAreaText"/>
+                <Label Grid.Row="5" Grid.Column="1" x:Name="RightAreaText"/>
+                <Label Grid.Row="6" Grid.ColumnSpan="2" Text="Density" FontAttributes="Bold" Margin="0,10,0,0"/>
+                <Label Grid.Row="7" x:Name="LeftDensityText"/>
+                <Label Grid.Row="7" Grid.Column="1" x:Name="RightDensityText"/>
+                <Label Grid.Row="8" Grid.ColumnSpan="2" Text="Region" FontAttributes="Bold" Margin="0,10,0,0"/>
+                <Label Grid.Row="9" x:Name="LeftRegion"/>
+                <Label Grid.Row="9" Grid.Column="1" x:Name="RightRegion"/>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
