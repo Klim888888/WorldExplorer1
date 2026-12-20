@@ -1,0 +1,18 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:WorldExplorer"
+             x:Class="WorldExplorer.QuizHistoryPage" Title="Quiz history">
+    <Grid Padding="20" RowDefinitions="Auto,*" RowSpacing="16" MaximumWidthRequest="700">
+        <Label x:Name="Summary" FontAttributes="Bold" FontSize="16"/>
+        <CollectionView x:Name="Results" Grid.Row="1" EmptyView="Finish a challenge to see your results here.">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:QuizResult">
+                    <Grid ColumnDefinitions="*,Auto" Padding="4,14">
+                        <Label Text="{Binding DateText}"/>
+                        <Label Grid.Column="1" Text="{Binding ScoreText}" FontAttributes="Bold"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
